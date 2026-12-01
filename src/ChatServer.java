@@ -2,9 +2,9 @@ import java.io.*;
 import java.net.*;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CharsetDecoder;
 import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
-import java.nio.charset.CharsetDecoder;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.*;
@@ -56,7 +56,7 @@ public final class ChatServer implements AutoCloseable {
         }
         listener = new ServerSocket();
         listener.setReuseAddress(true);
-        listener.bind(new InetSocketAddress(port));
+        listener.bind( new InetSocketAddress("127.0.0.1", port));
         log("SERVER", "Listening on TCP port " + listener.getLocalPort());
         try {
             while (running.get()) {

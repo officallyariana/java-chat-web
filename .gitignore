@@ -1,8 +1,90 @@
-out/
+
+# ==============================
+# Java compiled files
+# ==============================
 *.class
-data/
+/out/
+/bin/
+/build/
+/target/
+*.jar
+*.war
+hs_err_pid*
+replay_pid*
+
+# ==============================
+# Chat history and runtime data
+# ==============================
+/data/
+/logs/
+*.log
+*.pid
+*.tmp
+
+# ==============================
+# Security and credentials
+# ==============================
 .env
-*.p12
+.env.*
+!.env.example
+secrets.properties
+config.local.php
 *.key
 *.pem
-*.log
+*.p12
+*.jks
+
+# ==============================
+# PHP runtime files
+# ==============================
+/vendor/
+/sessions/
+/web/sessions/
+sess_*
+.phpunit.result.cache
+
+# ==============================
+# Python generated files
+# ==============================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ==============================
+# Test and benchmark output
+# ==============================
+/test-results/
+/benchmark-results/
+integration-results.txt
+scalability-results.txt
+coverage/
+
+# ==============================
+# IDE and editor settings
+# ==============================
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+*.swp
+
+# ==============================
+# Operating system files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ==============================
+# Backup and archive files
+# ==============================
+*.bak
+*.old
+*.zip
+*.rar
+*.7z

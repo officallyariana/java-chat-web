@@ -52,12 +52,15 @@ public final class HistoryStore implements AutoCloseable {
         append(path("dm", dmKey(a, b)), sender, text);
     }
 
-    private void append(Path file, String sender, String text) throws IOException {
-        BufferedWriter w = writerFor(file);
-        w.write(Protocol.encode(Instant.now().toString(), sender, text));
-        w.newLine();
-    }
+    private void append(Path file, String sender, String text)
+        throws IOException {
 
+    BufferedWriter w = writerFor(file);
+
+    synchronized (w) {
+        w.write(Protocol.encode( Instant.now().toString(), sender, text));
+        w.newLine();
+    }}
     private BufferedWriter writerFor(Path file) {
         return writers.computeIfAbsent(file, f -> {
             try {
